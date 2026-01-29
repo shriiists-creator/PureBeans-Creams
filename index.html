@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pure Beans & Creams Cafe | Vadodara</title>
+    <link rel="icon" type="image/png" href="images/logo.png" fetchpriority="low">
+
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+
+    <link rel="preload" as="image" href="images/logo.png" fetchpriority="high" imagesizes="100vw">
+    <link rel="preload" as="image"
+        href="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&q=80&w=1400&fit=max"
+        fetchpriority="high" imagesizes="100vw">
+
+    <link rel="preload" as="image"
+        href="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&q=80&w=1400&fit=max"
+        fetchpriority="high" imagesizes="100vw">
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="preload" as="style"
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400&display=swap">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400&display=swap"
+        rel="stylesheet">
+
+    <link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* --- CORE VARIABLES & THEME --- */
+        :root {
+            --gold-primary: #2E7D32;
+            /* Logo Green */
+            --gold-accent: #66BB6A;
+            /* Lighter Green */
+            --bg-darkest: #ffffff;
+            /* White */
+            --bg-dark: #f4f7f6;
+            /* Off-white */
+            --bg-surface: #e8f5e9;
+            /* Very light green tint */
+            --text-light: #1b1b1b;
+            /* Dark text for light bg */
+            --text-muted: #555555;
+            /* Gray text */
+            --btn-LightB: #e0e0e0;
+
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-darkest);
+            color: var(--text-light);
+            font-family: var(--font-body);
+            overflow-x: hidden !important;
+            /* Subtle paper texture or clean white */
+            background-image: none;
+            cursor: default;
+            /* Ensure standard cursor */
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: var(--font-heading);
+            color: var(--text-light);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        h2 {
+            font-size: 3rem;
+        }
+
+        .text-gold {
+            color: var(--gold-primary) !important;
+        }
+
+        .text-gradient-gold {
+            background: linear-gradient(45deg, var(--gold-accent), var(--gold-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        /* Utilities */
+        .section-padding {
+            padding: 120px 0;
+        }
+
+        .z-1 {
+            z-index: 1;
+            position: relative;
+        }
+
+        .z-2 {
+            z-index: 2;
+            position: relative;
+        }
+
+        .overflow-hidden {
+            overflow: hidden;
+        }
+
+        .bannerBtnGroup {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 16px 16px;
+        }
+
+        /* --- BUTTONS --- */
+        .btn-luxury {
+            display: inline-block !important;
+            padding: 15px 40px;
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            background-color: transparent;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border-radius: 0;
+            /* Sharp corners for modern look */
+        }
+
+        .btn-luxury::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: var(--gold-primary);
+            transition: all 0.4s ease;
+            z-index: -1;
+        }
+
+        .btn-luxury:hover {
+            color: #ffffff;
+        }
+
+        .btn-luxury:hover::before {
+            width: 100%;
+        }
+
+        .btn-luxury.filled {
+            background: var(--gold-primary);
+            color: #ffffff;
+        }
+
+        .btn-luxury.filled:hover {
+            background: transparent;
+            color: var(--gold-primary);
+            border: 1px solid var(--gold-primary);
+        }
+
+        .btn-luxury.filled:hover::before {
+            width: 0%;
+        }
+
+
+        /* --- NAVBAR --- */
+        .navbar {
+            padding: 16px 0;
+            background: transparent;
+            transition: all 0.4s ease;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .navbar.scrolled {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 10px 0;
+            border-bottom: 1px solid var(--gold-primary);
+        }
+
+        img {
+            width: 100%;
+        }
+
+        .navbar-brand {
+            width: 74px;
+            padding: 0;
+        }
+
+        .footerBrand {
+            display: inline-block;
+            width: auto;
+        }
+
+        .nav-link {
+            font-family: var(--font-body);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.85rem;
+            color: var(--text-light) !important;
+            padding: 10px 15px !important;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--gold-primary);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after {
+            width: 80%;
+        }
+
+        /* --- HERO SECTION --- */
+        #hero {
+            height: 100vh;
+            position: relative;
+        }
+
+        .swiper-slide img {
+            width: 100%;
+            height: 100vh;
+            object-fit: cover;
+            filter: brightness(0.5) contrast(1.2);
+            transform: scale(1);
+            transition: transform 8s ease;
+        }
+
+        .swiper-slide-active img {
+            transform: scale(1.1);
+        }
+
+        .hero-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            width: 80%;
+            z-index: 10;
+        }
+
+        .hero-title {
+            font-size: 5vw;
+            line-height: normal;
+            margin-bottom: 30px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 40px;
+            color: var(--gold-accent);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            40% {
+                transform: translateX(-50%) translateY(-20px);
+            }
+
+            60% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+        }
+
+
+        /* --- ABOUT & STATS OVERLAP --- */
+        #about {
+            position: relative;
+            background: var(--bg-dark);
+            overflow: hidden !important;
+            max-width: 100%;
+        }
+
+        .about-img-wrapper {
+            position: relative;
+            margin-top: -100px;
+            /* Overlap hero */
+            z-index: 2;
+        }
+
+        #reservation {
+            overflow-x: hidden !important;
+            max-width: 100%;
+        }
+
+        .about-img {
+            width: 100%;
+            border-radius: 5px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .outline-text {
+            font-family: var(--font-heading);
+            font-size: 8rem;
+            font-weight: 900;
+            color: transparent;
+            -webkit-text-stroke: 2px rgba(255, 255, 255, 0.1);
+            position: absolute;
+            top: -60px;
+            left: -20px;
+            z-index: -1;
+            line-height: 0.8;
+        }
+
+        .stats-bar {
+            background: var(--gold-primary);
+            padding: 40px;
+            /* Glass effect */
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            margin-top: 50px;
+        }
+
+
+        /* --- NEW MENU CARDS --- */
+        .menu-card-v2 {
+            position: relative;
+            height: 450px;
+            border-radius: 0;
+            overflow: hidden;
+            group: '';
+        }
+
+        .menu-card-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.6s ease;
+            filter: brightness(0.7);
+        }
+
+        .menu-card-v2:hover .menu-card-bg {
+            transform: scale(1.1);
+            filter: brightness(0.4);
+        }
+
+        .menu-card-content {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 40px;
+            background: linear-gradient(to top, var(--bg-darkest), transparent);
+        }
+
+        .menu-card-icon {
+            font-size: 3rem;
+            color: var(--gold-primary);
+            margin-bottom: 20px;
+            opacity: 0.7;
+        }
+
+        .menu-card-desc {
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            opacity: 0;
+        }
+
+        .menu-card-v2:hover .menu-card-desc {
+            max-height: 100px;
+            opacity: 1;
+            margin-top: 20px;
+        }
+
+
+        /* --- TESTIMONIALS (Glass) --- */
+        .testimonial-glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 50px;
+            text-align: center;
+            position: relative;
+        }
+
+        .quote-icon {
+            font-size: 5rem;
+            color: var(--gold-primary);
+            opacity: 0.2;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+        }
+
+
+        /* --- FANCYBOX GALLERY STYLES --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            grid-gap: 20px;
+        }
+
+        .gallery-item {
+            display: block;
+            position: relative;
+            overflow: hidden;
+            border-radius: 0;
+            aspect-ratio: 1 / 1;
+            /* Perfect squares */
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+            filter: grayscale(80%);
+        }
+
+        /* UPDATED: Gallery Icon Style for Iconify */
+        .gallery-overlay-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            font-size: 2rem;
+            color: var(--gold-primary);
+            z-index: 2;
+            transition: all 0.4s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+            filter: grayscale(0%);
+        }
+
+        .gallery-item:hover .gallery-overlay-icon {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+
+        /* --- CONTACT FORM & FOOTER --- */
+        #contact {
+            background: linear-gradient(rgba(10, 10, 10, 0.8), rgba(10, 10, 10, 0.9)), url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=80');
+            background-attachment: fixed;
+            background-size: cover;
+        }
+
+        .glass-form {
+            background: rgba(20, 20, 20, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 50px;
+        }
+
+        .form-control,
+        .form-select {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            padding: 15px;
+            border-radius: 0;
+        }
+
+        .form-control:focus,
+        .form-select option {
+            color: var(--bg-surface);
+            background-color: var(--gold-primary);
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--gold-primary);
+            box-shadow: none;
+            color: var(--text-light);
+        }
+
+        .footerLink {
+            text-decoration: none;
+            transition: color all 0.3s ease;
+        }
+
+        .footerLink:hover {
+            color: var(--gold-primary) !important;
+        }
+
+        /* Accordion Override */
+        .accordion-item {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .accordion-button {
+            background: transparent;
+            color: var(--text-light);
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            padding: 20px 0;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background: transparent;
+            color: var(--gold-primary);
+            box-shadow: none;
+        }
+
+        .accordion-button::after {
+            filter: invert(1);
+        }
+
+        #wDate {
+            /* Ensures the selected date is white */
+            color: #ffffff;
+
+            /* Tells the browser's native date picker to use a dark theme */
+            color-scheme: dark;
+        }
+
+        /* Ensures the placeholder 'Date' text is visible but distinct */
+        #wDate::placeholder {
+            color: #a0a0a0;
+        }
+
+        /* Fix for WebKit browsers to vertically align text if it looks off */
+        #wDate::-webkit-date-and-time-value {
+            text-align: left;
+        }
+
+        .mdi--food {
+            display: inline-block;
+            margin-bottom: 20px;
+            opacity: 0.7;
+            width: 3rem;
+            height: 3rem;
+            --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M18.06 23h1.66c.84 0 1.53-.65 1.63-1.47L23 5.05h-5V1h-1.97v4.05h-4.97l.3 2.34c1.71.47 3.31 1.32 4.27 2.26c1.44 1.42 2.43 2.89 2.43 5.29zM1 22v-1h15.03v1c0 .54-.45 1-1.03 1H2c-.55 0-1-.46-1-1m15.03-7C16.03 7 1 7 1 15zM1 17h15v2H1z'/%3E%3C/svg%3E");
+            background-color: currentColor;
+            -webkit-mask-image: var(--svg);
+            mask-image: var(--svg);
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+            -webkit-mask-size: 100% 100%;
+            mask-size: 100% 100%;
+        }
+
+        .game-icons--nachos {
+            display: inline-block;
+            width: 3rem;
+            height: 3rem;
+            --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='%23000' d='M105 19.77C67.06 63.14 42.58 110 27.98 159.7c31.27 16.9 65.8 24.3 101.82 26.5c-4.2-21.6-5.5-43.6-2.8-66.3l.9-7.6l7.7-.3c3.2-.1 6.3-.2 9.5-.2C129.5 80.82 117 50.15 105 19.77M339.1 53.7c-.1 30.53-2.8 60.3-7 89.7c12.5 4 25 8.2 37.5 12.7l15.1 5.4l-12.4 10.1c-18.8 15.2-36.6 30.8-53.6 46.8c-1.3 6.3-2.6 12.6-4 18.9c15.4-3.8 30.6-8 45.3-12.7l3.2-34l18 1.6l-2.4 25.9c35.7-13.4 68.4-31.2 95.8-57.7c-34.4-20.9-64.9-45-94-70l-3 9.8l-17.2-5.25l5.3-17.49c-8.9-7.89-17.8-15.83-26.6-23.76M107.4 68.25l17.5 19.61l-13.4 11.98L94 80.23zM92.06 117.5l7.76 16.2l-36.59 17.5l-7.76-16.2zm66.74 12.3c-4.8 0-9.7.1-14.6.2c-3.2 43.8 9.9 86.3 29.2 128.7c4.6-.4 9.3-.6 14-.6c10.5-.1 21.4.6 32.8 2.1l11.5 1.5l-4.4 10.8c-3.7 9-7.5 17.9-11.3 26.7c40.3-45.1 82.8-89.6 132.6-131.3c-63.2-21.6-125.2-36.1-184.9-38c-1.6-.1-3.2-.1-4.9-.1m241.8 11.1l27.6 8l-5 17.2l-27.6-8zM188 151.5l15.9 21.2l-14.4 10.8l-15.9-21.2zm80.3 21.8l8.4 16l-36.6 19.1l-8.4-16zM184.1 213l36.1 17.5l-7.8 16.2l-36.1-17.5zM484 233.2c-72.5 11.8-130.1 36.4-180 68.4c12.1 14.6 23.6 29.4 35.4 43.7c20.5.2 41.4-.7 62.8-2.3l20.2-1.5l-11.3 14.6l22 10l-7.4 16.4l-25.9-11.8c-5.4 7-10.9 14.1-16.5 21.2c18.1 15.8 38.5 29 63.1 37.6c21-64 28.6-129.8 37.6-196.3m-68.4 38.5l28.7 12.8l-7.4 16.4l-28.7-12.8zm-228.2 4.4c-65.1.4-113.12 30.8-155.78 59.6c22.18 48.4 60.5 87.1 115.48 116.6c1.4-13.6 3.8-26.7 6.8-39.5l-22-7.1l5.4-17.2l21.3 6.8c12.2-41.4 30.9-79.9 47.3-118.4c-6.3-.5-12.5-.8-18.5-.8m171 5.1l18 1.8l-3.7 36l-18-1.8zm-217.2 14.3l16.6 7l-12.2 29.2l-16.6-7zm-58.14 43.1l20.64 19.7l-12.38 13l-20.68-19.7zm129.74 5.2c2.1 50.5 13.1 99.9 33 148.4c62.9-36.1 100.7-82.2 137.7-130c-35.1 1.9-69.3 1.5-102.1-2.7l-2 19.4l-18-1.8l2.1-20.3c-17.4-3-34.3-7.3-50.7-13M321.1 398l4.6 17.4l-41.9 11.1l-4.6-17.4zm-61.8 27.2l11.2 36l-17.2 5.4l-11.2-36z'/%3E%3C/svg%3E");
+            background-color: currentColor;
+            -webkit-mask-image: var(--svg);
+            mask-image: var(--svg);
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+            -webkit-mask-size: 100% 100%;
+            mask-size: 100% 100%;
+        }
+
+        /* Responsive */
+        @media (max-width: 991px) {
+            .hero-title {
+                font-size: 3.5rem;
+            }
+
+            .about-img-wrapper {
+                margin-top: 0;
+            }
+
+            .outline-text {
+                font-size: 5rem;
+            }
+
+            .gallery-item.wide,
+            .gallery-item.tall {
+                grid-column: span 1;
+                grid-row: span 1;
+                aspect-ratio: 1/1;
+            }
+
+            .navbar:not(.scrolled) .navbar-collapse {
+                background-color: #000000bb;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .btn-luxury {
+                padding: 12px 30px;
+            }
+
+            .hero-title {
+                font-size: 32px;
+                line-height: normal;
+                margin-bottom: 20px;
+            }
+
+            .hero-subtitle {
+                font-size: 24px;
+                margin-bottom: 18px;
+                line-height: 30px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            .h5,
+            h5 {
+                font-size: 18px;
+            }
+
+            .hero-content {
+                width: 90%;
+            }
+
+            .glass-form {
+                padding: 12px;
+            }
+
+            .section-padding {
+                padding: 50px 0;
+            }
+
+            .about-img-wrapper {
+                margin-top: -38px;
+            }
+
+            .nav-link::after {
+                left: 0;
+                transform: translateX(0%);
+            }
+
+            .btn-luxury[type="submit"] .iconify {
+                height: 16px;
+                width: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body id="top">
+
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#top">
+                <img src="images/logo.png" alt="Pure Beans & Creams" style="height: 60px; width: auto;">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="iconify text-gold fs-3" data-icon="fa6-solid:bars-staggered"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end bg-lg-transparent p-4 p-lg-0 mt-3 mt-lg-0"
+                id="navbarNav">
+                <ul class="navbar-nav align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="#about">The Story</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#menu">Creations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#galleryNew">Visuals</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Find Us</a></li>
+                    <li class="nav-item ms-lg-4 mt-3 mt-lg-0">
+                        <a href="#reservation" class="btn btn-luxury filled px-4 py-2">Reserve</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="hero">
+        <div class="swiper heroSwiper h-100">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <img loading="eager"
+                        src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1947&auto=format&fit=crop"
+                        alt="Cafe Ambiance">
+                    <div class="hero-content">
+                        <h1 class="hero-title text-white" data-aos="fade-up">Pure Beans & Creams <span
+                                class="text-gradient-gold">Cafe</span></h1>
+                        <p class="hero-subtitle text-white" data-aos="fade-up" data-aos-delay="200">Taste the Freshness
+                            in Every Sip.</p>
+                        <div data-aos="fade-up" data-aos-delay="400" class="bannerBtnGroup">
+                            <a href="#menu" class="col-auto btn btn-luxury filled ">Explore Menu</a>
+                            <a href="#reservation" class="col-auto btn btn-luxury text-white">Book A Table</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <img loading="eager"
+                        src="https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=1337&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                        alt="Specialty Coffee">
+                    <div class="hero-content">
+                        <h1 class="hero-title text-white">The Art of <span class="text-gradient-gold">Brewing</span>
+                        </h1>
+                        <p class="hero-subtitle text-white">Precision in every pour, passion in every cup.</p>
+                        <a href="#menu" class="btn btn-luxury filled">View Selections</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <a href="#about" class="text-gold fs-4">
+                <span class="iconify" data-icon="fa6-solid:chevron-down"></span>
+            </a>
+        </div>
+    </section>
+
+    <section id="about" class="section-padding pb-0">
+        <div class="container z-1">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0" data-aos="fade-right">
+                    <div class="about-img-wrapper">
+                        <img loading="lazy"
+                            src="https://images.unsplash.com/photo-1542181961-9590d0c79dab?q=80&w=2070&auto=format&fit=crop"
+                            alt="Cafe Interior" class="img-fluid about-img">
+                    </div>
+                </div>
+                <div class="col-lg-6 ps-lg-5 position-relative" data-aos="fade-left">
+                    <span class="outline-text">EST 2024</span>
+                    <h5 class="text-gold text-uppercase ls-2 mb-3">Our Philosophy</h5>
+                    <h2>Step Into <br><span class="text-gradient-gold">Pure Delight.</span></h2>
+                    <p class="lead text-dark mt-4">Pure Beans & Creams Cafe offers a sanctuary for coffee lovers and
+                        foodies alike.</p>
+                    <p class="text-muted mb-5">Enjoy our curated menu in Vadodara's most vibrant atmosphere. From
+                        signature coffees to creamy shakes and savory delights, every detail is designed for your
+                        pleasure.</p>
+                    <a href="#menu" class="btn btn-luxury">Discover Our Craft</a>
+                </div>
+            </div>
+
+            <div class="row stats-bar position-relative z-2" data-aos="fade-up" data-aos-offset="100">
+                <div class="col-md-4 text-center mb-4 mb-md-0">
+                    <h3 class="display-4 text-gold fw-bold"><span class="counter" data-target="35">0</span>+</h3>
+                    <p class="text-uppercase ls-1 mb-0">Signature Blends</p>
+                </div>
+                <div class="col-md-4 text-center mb-4 mb-md-0">
+                    <h3 class="display-4 text-gold fw-bold"><span class="counter" data-target="150">0</span>k+</h3>
+                    <p class="text-uppercase ls-1 mb-0">Guests Delighted</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h3 class="display-4 text-gold fw-bold"><span class="counter" data-target="98">0</span>%</h3>
+                    <p class="text-uppercase ls-1 mb-0">Sustainability Rating</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="section-padding bg-surface">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h5 class="text-gold text-uppercase ls-2">Curated Selections</h5>
+                <h2>Our Signature <span class="text-gradient-gold">Creations</span></h2>
+            </div>
+
+            <div class="row g-0">
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="menu-card-v2">
+                        <div class="menu-card-bg"
+                            style="background-image: url('https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=80');">
+                        </div>
+                        <div class="menu-card-content">
+                            <span class="iconify menu-card-icon" data-icon="bxs:coffee-togo"></span>
+                            <h3>P B & C Special</h3>
+                            <div class="menu-card-desc">
+                                <p class="text-muted mb-0">Our signature cold coffee blend, creamy and rich. ₹150</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="menu-card-v2">
+                        <div class="menu-card-bg"
+                            style="background-image: url('https://images.unsplash.com/photo-1619158401201-8fa932695178?auto=format&fit=crop&q=80');">
+                        </div>
+                        <div class="menu-card-content">
+                            <span class="iconify menu-card-icon" data-icon="ep:coffee-cup"></span>
+                            <h3>French Vanilla</h3>
+                            <div class="menu-card-desc">
+                                <p class="text-muted mb-0">Smooth and aromatic French Vanilla coffee, a classic delight.
+                                    ₹150</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="menu-card-v2">
+                        <div class="menu-card-bg"
+                            style="background-image: url('https://img.freepik.com/free-photo/front-view-dessert-jar-with-chocolate-biscuits-rolls_23-2148603219.jpg?t=st=1769687832~exp=1769691432~hmac=4929abbf2a07158c0ea16f020acaf050efe1aa2d160cd9d503bc2cb309931e1a&w=1480');">
+                        </div>
+                        <div class="menu-card-content">
+                            <span class="iconify menu-card-icon" data-icon="mdi:ice-cream"></span>
+                            <h3>Kit Kat Frappe</h3>
+                            <div class="menu-card-desc">
+                                <p class="text-muted mb-0">Crunchy Kit Kat blended into a thick, chocolatey frappe. ₹150
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+        </div>
+        </div>
+        </div>
+    </section>
+
+
+    <section id="galleryNew" class="section-padding position-relative z-1 pt-0">
+        <div class="container">
+            <div class="row align-items-end mb-5" data-aos="fade-up">
+                <div class="col-lg-6">
+                    <h5 class="text-gold text-uppercase ls-2">The Visual Journey</h5>
+                    <h2>Atmosphere & <span class="text-gradient-gold">Details</span></h2>
+                </div>
+                <div class="col-lg-6 text-lg-end">
+                    <p class="text-muted mb-0">Click any image to immerse yourself in the 2D Monochrome experience.</p>
+                </div>
+            </div>
+
+            <div class="gallery-grid" data-aos="fade-up" data-aos-delay="200">
+                <a href="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=80"
+                    class="gallery-item" data-fancybox="gallery" data-caption="Cozy Corners">
+                    <img loading="lazy"
+                        src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=80"
+                        alt="Cafe Interior">
+                    <span class="iconify gallery-overlay-icon" data-icon="fa6-solid:magnifying-glass-plus"></span>
+                </a>
+                <a href="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&q=80"
+                    class="gallery-item" data-fancybox="gallery" data-caption="Fresh Brews">
+                    <img loading="lazy"
+                        src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&q=80"
+                        alt="Coffee">
+                    <span class="iconify gallery-overlay-icon" data-icon="fa6-solid:magnifying-glass-plus"></span>
+                </a>
+                <a href="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80"
+                    class="gallery-item" data-fancybox="gallery" data-caption="Cafe Vibes">
+                    <img loading="lazy"
+                        src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80"
+                        alt="Vibes">
+                    <span class="iconify gallery-overlay-icon" data-icon="fa6-solid:magnifying-glass-plus"></span>
+                </a>
+                <a href="https://images.unsplash.com/photo-1485808191679-5f8c7c91be19?auto=format&fit=crop&q=80"
+                    class="gallery-item" data-fancybox="gallery" data-caption="Latte Art">
+                    <img loading="lazy"
+                        src="https://images.unsplash.com/photo-1485808191679-5f8c7c91be19?auto=format&fit=crop&q=80"
+                        alt="Latte">
+                    <span class="iconify gallery-overlay-icon" data-icon="fa6-solid:magnifying-glass-plus"></span>
+                </a>
+                <a href="https://images.unsplash.com/photo-1461023058943-48db3300547c?auto=format&fit=crop&q=80"
+                    class="gallery-item" data-fancybox="gallery" data-caption="Premium Selection">
+                    <img loading="lazy"
+                        src="https://images.unsplash.com/photo-1461023058943-48db3300547c?auto=format&fit=crop&q=80"
+                        alt="Selection">
+                    <span class="iconify gallery-overlay-icon" data-icon="fa6-solid:magnifying-glass-plus"></span>
+                </a>
+                <a href="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&q=80"
+                    class="gallery-item" data-fancybox="gallery" data-caption="Pastries & More">
+                    <img loading="lazy"
+                        src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&q=80"
+                        alt="Pastries">
+                    <span class="iconify gallery-overlay-icon" data-icon="fa6-solid:magnifying-glass-plus"></span>
+                </a>
+                <a href="https://images.unsplash.com/photo-1507133750069-8b5d33687693?auto=format&fit=crop&q=80"
+                    class="gallery-item" data-fancybox="gallery" data-caption="The Scene">
+                    <img loading="lazy"
+                        src="https://images.unsplash.com/photo-1507133750069-8b5d33687693?auto=format&fit=crop&q=80"
+                        alt="Scene">
+                    <span class="iconify gallery-overlay-icon" data-icon="fa6-solid:magnifying-glass-plus"></span>
+                </a>
+                <a href="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&q=80"
+                    class="gallery-item" data-fancybox="gallery" data-caption="Come Visit">
+                    <img loading="lazy"
+                        src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&q=80"
+                        alt="Visit">
+                    <span class="iconify gallery-overlay-icon" data-icon="fa6-solid:magnifying-glass-plus"></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="reservation" class="section-padding"
+        style="background: linear-gradient(to bottom, var(--bg-darkest), var(--bg-surface));">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-5 mb-5 mb-lg-0" data-aos="fade-right">
+                    <h5 class="text-gold text-uppercase ls-2">Need to Know</h5>
+                    <h2 class="mb-5">Frequently Asked <span class="text-gradient-gold">Questions</span></h2>
+
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq1">Do you require reservations?</button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted">Walk-ins are welcome, but reservations are highly
+                                    recommended for evening service and weekends to guarantee seating.</div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq2">Are vegan options available?</button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted">Yes, we have an extensive selection of
+                                    plant-based milks and vegan pastry options available daily.</div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq3">Do you offer valet parking?</button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted">Complimentary valet parking is available for all
+                                    our dine-in guests during operating hours.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 offset-lg-1" data-aos="fade-left">
+                    <div class="glass-form">
+                        <h3 class="mb-4">Secure Your Table</h3>
+                        <p class="text-muted mb-4">Book instantly via WhatsApp. We will confirm availability shortly.
+                        </p>
+                        <form id="whatsappForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <input type="text" id="wName" class="form-control" placeholder="Your Name" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <input type="tel" id="wPhone" class="form-control" placeholder="Phone Number"
+                                        required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6 mb-3">
+                                    <input type="text" id="wDate" placeholder="Date" class="form-control" required
+                                        onfocus="(this.type='date')" onblur="if(!this.value)this.type='text'">
+                                </div>
+                                <div class="col-sm-6 mb-3">
+                                    <select id="wGuests" class="form-select">
+                                        <option value="" selected disabled>Guests</option>
+                                        <option value="2">2 People</option>
+                                        <option value="4">4 People</option>
+                                        <option value="6+">6+ People</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <textarea id="wMessage" class="form-control" rows="3"
+                                    placeholder="Special Requests (e.g., Anniversary, Quiet Corner)"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-luxury filled w-100 py-3">
+                                <span class="iconify me-2" data-icon="fa6-brands:whatsapp"></span> Request via WhatsApp
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section-padding pb-0">
+        <div class="container" data-aos="fade-up">
+            <div class="row text-center text-lg-start">
+                <div class="col-lg-4 mb-5">
+                    <h3 class="text-gold mb-4"><a class="footerBrand text-decoration-none text-gold"
+                            href="index.html">Pure
+                            Beans & Creams</a>
+                    </h3>
+                    <p class="pe-lg-5 text-white">Redefining the cafe experience in Vadodara with our unique
+                        Pure &
+                        Fresh theme
+                        and exquisite menu.</p>
+                </div>
+                <div class="col-lg-4 mb-5">
+                    <h4 class="mb-4 text-white">Visit Us</h4>
+                    <p class="fs-5 mb-1 pe-lg-4"><a target="_blank" class="footerLink text-white"
+                            href="https://maps.app.goo.gl/Yzzw3L3JWKgi8xdq5">Before Hampton by Hilton Hotel, # 10, Kanha Capital, RC Dutt Road Opposite Express hotel, Alkapuri, Vadodara, Gujarat 390007</a></p>
+                    <h4 class="mb-4 mt-5 text-white">Hours</h4>
+
+                    <p class="mb-0 text-white">Mon - Sun: 11:00 am - 11:00 pm</p>
+                </div>
+                <div class="col-lg-4 mb-5">
+                    <h4 class="mb-4 text-white">Contact</h4>
+                    <p class="text-gold fs-4 mb-1"><a target="_blank" class="footerLink text-white"
+                            href="tel:+919978447337">+91
+                             99784 47337</a></p>
+                    <!-- <p class="text-muted"><a target="_blank" class="footerLink text-muted" href="mailto:hello@cafeenbarbrew.com">hello@cafeenbarbrew.com</a></p> -->
+                    <div class="mt-5">
+                        <a target="_blank" href="https://www.instagram.com/purebeanscreamsvadodara/"
+                            class="text-white me-4 fs-4 footerLink"><span class="iconify"
+                                data-icon="fa6-brands:instagram"></span></a>
+                        <a target="_blank" href="https://www.facebook.com/purebeanscreamsvadodara/"
+                            class="text-white me-4 fs-4 footerLink"><span class="iconify"
+                                data-icon="fa6-brands:facebook"></span></a>
+                        <a target="_blank" href="https://share.google/68aPgPiaHMblHeqPD"
+                            class="text-white me-4 fs-4 footerLink"><span class="iconify"
+                                data-icon="fa6-brands:google"></span></a>
+                        <a target="_blank" href="https://www.zomato.com/vadodara/pure-beans-creams-alkapuri"
+                            class="text-white me-4 fs-4 footerLink"><span class="iconify"
+                                data-icon="simple-icons:zomato"></span></a>
+                        <a target="_blank"
+                            href="https://magicpin.in/Vadodara/Vadiwadi/Restaurant/Pure-Beans-and-Creams/store/5cc996/"
+                            class="text-white fs-4 footerLink"><span class="iconify"
+                                data-icon="simple-icons:magicpin"></span></a>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-3 py-3 border-top border-dark-subtle text-center">
+                <div class="col-12 text-white small">
+                    © <span id="year"></span> Pure Beans & Creams Cafe Developed by <a
+                        href="https://shriiitrackingsolution.in" target="_blank"
+                        style="text-decoration: none; color: #dcdcdc;">Shriii Tracking Solution</a>. All rights
+                    reserved.
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        // 1. INITIALIZE AOS (Animations)
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+
+        // 2. NAVBAR SCROLL EFFECT
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // 3. SWIPER HERO SLIDER
+        const heroSwiper = new Swiper('.heroSwiper', {
+            loop: true,
+            speed: 1000,
+            effect: 'fade',
+            autoplay: { delay: 6000, disableOnInteraction: false },
+        });
+
+        // 4. INITIALIZE FANCYBOX GALLERY
+        // Fancybox automatically binds to elements with data-fancybox attribute.
+        // We just need to set optional defaults if desired.
+        Fancybox.bind("[data-fancybox]", {
+            // Custom options here
+            Thumbs: { autoStart: false },
+            Toolbar: {
+                display: {
+                    left: ["infobar"],
+                    middle: [],
+                    right: ["slideshow", "thumbs", "close"],
+                },
+            },
+        });
+
+        // 5. STATS COUNTER ANIMATION
+        const statsSection = document.querySelector('.stats-bar');
+        const counters = document.querySelectorAll('.counter');
+        let started = false;
+
+        const startCount = (el) => {
+            const target = +el.getAttribute('data-target');
+            let count = 0;
+            const increment = target / 50; // Faster counting
+            const timer = setInterval(() => {
+                count += increment;
+                if (count >= target) {
+                    el.innerText = target;
+                    clearInterval(timer);
+                } else {
+                    el.innerText = Math.ceil(count);
+                }
+            }, 30);
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting && !started) {
+                counters.forEach(num => startCount(num));
+                started = true;
+            }
+        }, { threshold: 0.5 });
+
+        observer.observe(statsSection);
+
+        // 6. WHATSAPP FORM LOGIC (Unchanged functionality, new design)
+        document.getElementById('whatsappForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const name = document.getElementById('wName').value;
+            const phone = document.getElementById('wPhone').value;
+            const date = document.getElementById('wDate').value;
+            const guests = document.getElementById('wGuests').value;
+            const message = document.getElementById('wMessage').value;
+
+            const phoneNumber = "919106183731"; // Replace with actual number
+
+            let text = `*RESERVATION REQUEST*%0A------------------%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*Date:* ${date}%0A*Guests:* ${guests}`;
+            if (message) text += `%0A*Note:* ${message}`;
+
+            const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+            const url = isMobile
+                ? `https://wa.me/${phoneNumber}?text=${text}`
+                : `https://web.whatsapp.com/send?phone=${phoneNumber}&text=${text}`;
+
+            window.open(url, '_blank');
+        });
+
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>
